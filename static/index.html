@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Cleaning &amp; EDA Sandbox</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/vendor/plotly.min.js"></script>
+</head>
+<body>
+<div id="busy"></div>
+<header class="topbar">
+  <div class="brand"><div class="logo">◈</div><span>Data Sandbox</span><span class="chip">pandas · NumPy · Plotly</span></div>
+  <span id="dsChip" class="chip hidden"></span>
+  <span id="rowChip" class="chip hidden"></span>
+  <div class="right" style="display:flex;gap:8px;align-items:center">
+    <button class="btn sm" id="btnUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+    <button class="btn sm" id="btnRedo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+    <button class="btn sm danger" id="btnReset" title="Restore the originally uploaded data" disabled>⟲ Reset</button>
+    <button class="btn sm" id="btnFilters" disabled>⚲ Filters <span id="fCount"></span></button>
+    <button class="btn sm ghost" id="btnTheme" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <canvas id="cubeCanvas"></canvas>
+  <div class="txt">
+    <h1>Clean it. Explore it. Understand it.</h1>
+    <p id="heroSub">Upload a CSV, Excel or JSON file – or start with a sample dataset full of realistic data-quality problems.</p>
+    <div class="stats" id="heroStats"></div>
+  </div>
+  <div class="legend" id="cubeLegend">
+    <span><i style="background:#818cf8"></i>valid</span><span><i style="background:#ef4444"></i>missing / placeholder</span>
+    <span><i style="background:#f59e0b"></i>outlier</span><span><i style="background:#a855f7"></i>duplicate row</span>
+    <span id="cubeNote" style="opacity:.7"></span>
+  </div>
+</section>
+
+<div class="filterbar hidden" id="filterBar"></div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="data">① Data</button>
+  <button class="tab-btn" data-tab="clean">② Quality &amp; Cleaning <span class="badge hidden" id="issueBadge"></span></button>
+  <button class="tab-btn" data-tab="eda">③ Explore (EDA)</button>
+  <button class="tab-btn" data-tab="charts">④ Chart Builder</button>
+  <button class="tab-btn" data-tab="export">⑤ Export</button>
+</nav>
+
+<main id="main">
+  <section id="tab-data"></section>
+  <section id="tab-clean" class="hidden"></section>
+  <section id="tab-eda" class="hidden"></section>
+  <section id="tab-charts" class="hidden"></section>
+  <section id="tab-export" class="hidden"></section>
+</main>
+<div id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
